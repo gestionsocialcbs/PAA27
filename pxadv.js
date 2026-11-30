@@ -121,7 +121,7 @@ PXADV.pintar = (el) => {
   if (!rows) return;
   el.textContent = '';
   PXADV.encabezados(el);
-  const L = PXADV.ordenar(rows).slice(0, 300);
+  const L = PXADV.ordenar(rows);
   if (!L.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = 'px-note'; td.textContent = 'Sin notas de advertencia en el ámbito y el área seleccionados.'; tr.appendChild(td); el.appendChild(tr); return; }
   for (const r of L) {
     const tr = document.createElement('tr');
@@ -136,5 +136,5 @@ PXADV.pintar = (el) => {
 dash.draw('adv-tabla', (el) => PXADV.pintar(el));
 dash.draw('adv-mas', (el) => {
   const rows = PXADV.rows();
-  el.textContent = rows && rows.length > 300 ? 'Se muestran 300 de ' + PX.fmt(rows.length) + ' notas; filtra por OOAD o Unidad Operativa para ver el resto.' : '';
+  el.textContent = rows && rows.length ? 'Se muestran las ' + PX.fmt(rows.length) + (rows.length === 1 ? ' nota' : ' notas') + ' de advertencia del ámbito seleccionado.' : '';
 });
