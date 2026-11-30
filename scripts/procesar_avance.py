@@ -108,6 +108,8 @@ RX_ALBERCA = re.compile(r'alberca|chapoteadero|fosa de clavados|piscina')
 RX_ACUATICA = re.compile(r'natacion|clavados|polo acuatic|acuatic|aquaer|acuaer|hidrogimnasia|hidroterapia|matronatacion|nado sincronizado|buceo|salvavidas|aquazumba|acuazumba')
 # Actividades que no entran en las notas de advertencia (indicación de la DATMP).
 RX_EXENTA = re.compile(r'cuida tu espalda')
+# Actividades no acuáticas que sí pueden impartirse en alberca (indicación de la DATMP).
+RX_ALBERCA_OK = re.compile(r'matrogimnasia')
 # Espacios de una unidad que no entran en las notas de advertencia: (unidad, nombre del espacio sin acentos ni mayúsculas).
 EXENTAS_INST = {('1-101', 'cubiculo de evaluacion (otm-pass) 2')}  # CSS Aguascalientes
 # Espacios que no entran en ninguna unidad de una OOAD: (clave de OOAD, nombre del espacio sin acentos ni mayúsculas).
@@ -136,7 +138,7 @@ def reglas_de(nom_rep, cat, es_cec, actividad, agrupacion):
     if RX_NO_APTO.search(n): out.append('no_apto')
     elif RX_PASO.search(n): out.append('paso')
     if acuatica and not alberca and 'sin_instalacion' not in out: out.append('acuatica_fuera')
-    if alberca and not acuatica: out.append('no_acuatica_alberca')
+    if alberca and not acuatica and not RX_ALBERCA_OK.search(low(actividad)): out.append('no_acuatica_alberca')
     return out
 n = fuera = 0
 CTL = dict(filas=0, cupo_archivo=0.0, filas_sin_clave=0, cupo_sin_clave=0.0, cupo_fuera=0.0)
