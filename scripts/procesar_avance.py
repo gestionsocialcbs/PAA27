@@ -107,7 +107,7 @@ RX_PASO = re.compile(r'pasillo|escalera|recepcion|oficina|cubiculo|\bdireccion\b
 RX_ALBERCA = re.compile(r'alberca|chapoteadero|fosa de clavados|piscina')
 RX_ACUATICA = re.compile(r'natacion|clavados|polo acuatic|acuatic|aquaer|acuaer|hidrogimnasia|hidroterapia|matronatacion|nado sincronizado|buceo|salvavidas|aquazumba|acuazumba')
 # Actividades que no entran en las notas de advertencia (indicación de la DATMP).
-RX_EXENTA = re.compile(r'cuida tu espalda')
+RX_EXENTA = re.compile(r'cuida tu espalda|curso vacacional recreativo')
 # Actividades no acuáticas que sí pueden impartirse en alberca (indicación de la DATMP).
 RX_ALBERCA_OK = re.compile(r'matrogimnasia')
 # Espacios de una unidad que no entran en las notas de advertencia: (unidad, nombre del espacio sin acentos ni mayúsculas).
