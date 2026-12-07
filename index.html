@@ -301,6 +301,7 @@
 @keyframes px-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .px-pulse { animation: none; } }
 .px-metodo { margin-top: var(--cds-gap-md); max-width: 92ch; }
+.px-fase-ley{display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0 6px;font-size:12px;line-height:1.4;color:var(--cds-text-secondary,#5F6368)}.px-fase-ley span{display:inline-flex;align-items:baseline;gap:6px}.px-fase-ley i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none;transform:translateY(1px)}
 </style>
 
 <div class="px">
@@ -459,7 +460,7 @@
     </div>
     <div class="px-card" id="rep-cortes">
       <h3>Evolución del registro por fecha de corte</h3>
-      <p class="px-note"><span class="px-mi">Inscripciones registradas a nivel nacional en cada corte procesado, frente a la meta de 1,267,527.</span><span class="px-ma" hidden>Asistencias registradas a nivel nacional en cada corte procesado (sin meta de asistencias).</span> La actualización diaria agrega un corte cada vez que llega un reporte nuevo.</p>
+      <p class="px-note"><span class="px-mi">Inscripciones registradas a nivel nacional en cada corte procesado, frente a la meta de 1,267,527.</span><span class="px-ma" hidden>Asistencias registradas a nivel nacional en cada corte procesado (sin meta de asistencias).</span> La actualización diaria agrega un corte cada vez que llega un reporte nuevo.</p><span class="px-fase-ley"><span><i style="background:#1E5B4F"></i>Registro del PAA 2027 (hasta el 30 de noviembre)</span><span><i style="background:#33557A"></i>Atención a observaciones por parte del personal operativo en SIPSI (desde el 7 de diciembre)</span></span>
       <div class="px-chart dash-skeleton" data-draw="ch-cortes" data-source="avance_corte" style="min-height:240px"></div>
     </div>
   </section>
@@ -609,7 +610,7 @@
         <div class="px-chart dash-skeleton" data-draw="ch-ac-nivel" data-source="ac_nivel" style="min-height:240px"></div>
       </div>
       <div class="px-card"><h3>Actividades con más asistencias registradas</h3><p class="px-note">Las 15 actividades del ámbito con más asistencias registradas; al pasar el cursor se ven su clave, su tipo y su bloque.</p><div class="px-chart dash-skeleton" data-draw="acd" data-dim="Actividad" data-source="ac_dim" style="min-height:240px"></div></div>
-      <div class="px-card"><h3>Evolución del registro por fecha de corte</h3><p class="px-note">Asistencias registradas a nivel nacional en cada corte procesado; la actualización diaria agrega un corte cada vez que llega un reporte nuevo.</p><div class="px-chart dash-skeleton" data-draw="ch-ac-cortes" data-source="ac_corte" style="min-height:220px"></div></div>
+      <div class="px-card"><h3>Evolución del registro por fecha de corte</h3><p class="px-note">Asistencias registradas a nivel nacional en cada corte procesado; la actualización diaria agrega un corte cada vez que llega un reporte nuevo.</p><span class="px-fase-ley"><span><i style="background:#1E5B4F"></i>Registro del PAA 2027 (hasta el 30 de noviembre)</span><span><i style="background:#33557A"></i>Atención a observaciones por parte del personal operativo en SIPSI (desde el 7 de diciembre)</span></span><div class="px-chart dash-skeleton" data-draw="ch-ac-cortes" data-source="ac_corte" style="min-height:220px"></div></div>
     </section>
     <section class="px-sec px-real" id="ac-real">
       <div class="px-sec-h">
@@ -665,7 +666,7 @@
         <p class="px-note"><span class="px-al-1">Haz clic en una OOAD para ver sus teatros.</span><span class="px-al-2" hidden>Haz clic en un teatro para ver solo sus asistencias.</span><span class="px-al-3" hidden>Asistencias del teatro elegido; para compararlo con los demás teatros de su OOAD, quita el filtro de UOPSI.</span> Al pasar el cursor se ve la participación en las asistencias del ámbito.</p>
         <div class="px-chart dash-skeleton" data-draw="ch-te-nivel" data-source="te_nivel" style="min-height:200px"></div>
       </div>
-      <div class="px-card"><h3>Evolución del registro por fecha de corte</h3><p class="px-note">Asistencias registradas a nivel nacional en cada corte procesado; la actualización diaria agrega un corte cada vez que llega un reporte nuevo.</p><div class="px-chart dash-skeleton" data-draw="ch-te-cortes" data-source="te_corte" style="min-height:220px"></div></div>
+      <div class="px-card"><h3>Evolución del registro por fecha de corte</h3><p class="px-note">Asistencias registradas a nivel nacional en cada corte procesado; la actualización diaria agrega un corte cada vez que llega un reporte nuevo.</p><span class="px-fase-ley"><span><i style="background:#A57F2C"></i>Registro del PAA 2027 (hasta el 30 de noviembre)</span><span><i style="background:#33557A"></i>Atención a observaciones por parte del personal operativo en SIPSI (desde el 7 de diciembre)</span></span><div class="px-chart dash-skeleton" data-draw="ch-te-cortes" data-source="te_corte" style="min-height:220px"></div></div>
     </section>
     <section class="px-sec px-real" id="te-real">
       <div class="px-sec-h">

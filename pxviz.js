@@ -386,7 +386,16 @@ window.PXZ = (() => {
     svg.append('g').selectAll('text').data(y.ticks(3)).join('text').attr('class', 'px-tick').attr('x', left - 6).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text(compact);
     const fx = (r) => x(pf(r.fecha_corte));
     const last = rows[rows.length - 1];
-    svg.append('text').attr('class', 'px-val').attr('x', left).attr('y', 20).style('font-size', '20px').style('font-weight', 700).style('fill', o.color).text(fmt(o.value(last)));
+    // Etapa de atención a observaciones: los cortes posteriores al cierre del registro se pintan con otro color.
+    const F = o.fase, enF = (r) => !!F && String(r.fecha_corte) >= F.desde;
+    const colR = (r) => (enF(r) ? F.color : o.color);
+    const r1 = rows.filter((r) => !enF(r)), r2 = F && r1.length < rows.length ? [...(r1.length ? [r1[r1.length - 1]] : []), ...rows.filter(enF)] : [];
+    if (r2.length > 1) {
+      const xb = fx(r2[0]);
+      svg.insert('rect', ':first-child').attr('x', xb).attr('y', mg.t - 6).attr('width', Math.max(0, W - mg.r - xb)).attr('height', H - mg.b - mg.t + 6).attr('fill', F.color).attr('opacity', 0.06);
+      svg.append('line').attr('x1', xb).attr('x2', xb).attr('y1', mg.t - 6).attr('y2', H - mg.b).attr('stroke', F.color).attr('stroke-dasharray', '3 3').attr('opacity', 0.6);
+    }
+    svg.append('text').attr('class', 'px-val').attr('x', left).attr('y', 20).style('font-size', '20px').style('font-weight', 700).style('fill', colR(last)).text(fmt(o.value(last)));
     const sub1 = o.unidad + ' al ' + PXV.fecha(last.fecha_corte);
     const sub2 = rows.length > 1 ? (o.value(last) - o.value(rows[rows.length - 2]) >= 0 ? '+' : '') + fmt(o.value(last) - o.value(rows[rows.length - 2])) + ' desde el corte anterior' : '';
     if (dos) {
@@ -395,12 +404,14 @@ window.PXZ = (() => {
       if (sub2) svg.append('text').attr('class', 'px-tick').attr('x', left).attr('y', 50).text(sub2);
     } else svg.append('text').attr('class', 'px-tick').attr('x', left).attr('y', 36).text(sub1 + (sub2 ? ' · ' + sub2 : ''));
     if (rows.length > 1) {
-      const fill = grad(svg, o.color, 'v');
       const area = d3.area().x(fx).y0(y(0)).y1((r) => y(o.value(r))).curve(d3.curveMonotoneX);
       const line = d3.line().x(fx).y((r) => y(o.value(r))).curve(d3.curveMonotoneX);
-      svg.append('path').attr('d', area(rows)).attr('fill', fill).attr('opacity', 0.28);
-      const ln = svg.append('path').attr('d', line(rows)).attr('fill', 'none').attr('stroke', o.color).attr('stroke-width', 2.5);
-      if (anim) { const L = ln.node().getTotalLength(); ln.attr('stroke-dasharray', L).attr('stroke-dashoffset', L).transition().duration(1100).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); }
+      [[r1, o.color], [r2, F ? F.color : o.color]].forEach(([rs, c], k) => {
+        if (rs.length < 2) return;
+        svg.append('path').attr('d', area(rs)).attr('fill', grad(svg, c, 'v')).attr('opacity', 0.28);
+        const ln = svg.append('path').attr('d', line(rs)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2.5);
+        if (anim) { const L = ln.node().getTotalLength(); ln.attr('stroke-dasharray', L).attr('stroke-dashoffset', L).transition().delay(k ? 1100 : 0).duration(k ? 500 : 1100).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); }
+      });
       const ticks0 = rows.length <= 8 ? rows.map((r) => pf(r.fecha_corte)) : x.ticks(6);
       // Sin etiquetas encimadas: se conserva la última fecha y se omiten las que quedan a menos de 44 px.
       const ticks = [];
@@ -412,8 +423,8 @@ window.PXZ = (() => {
     }
     const g = svg.selectAll('g.px-c').data(rows).join('g').attr('class', 'px-c');
     g.append('circle').attr('cx', fx).attr('cy', (r) => y(o.value(r))).attr('r', 12).attr('fill', 'transparent');
-    g.append('circle').attr('cx', fx).attr('cy', (r) => y(o.value(r))).attr('r', (r) => (r === last ? 6 : 3.5)).attr('fill', (r) => (r === last ? o.color : 'var(--color-bg, #fff)')).attr('stroke', o.color).attr('stroke-width', 2);
-    if (!reduce()) g.filter((r) => r === last).append('circle').attr('class', 'px-pulse').attr('cx', fx).attr('cy', (r) => y(o.value(r))).attr('r', 6).attr('fill', 'none').attr('stroke', o.color);
+    g.append('circle').attr('cx', fx).attr('cy', (r) => y(o.value(r))).attr('r', (r) => (r === last ? 6 : 3.5)).attr('fill', (r) => (r === last ? colR(r) : 'var(--color-bg, #fff)')).attr('stroke', colR).attr('stroke-width', 2);
+    if (!reduce()) g.filter((r) => r === last).append('circle').attr('class', 'px-pulse').attr('cx', fx).attr('cy', (r) => y(o.value(r))).attr('r', 6).attr('fill', 'none').attr('stroke', colR);
     PX.hover(el, g, o.tip);
   };
 
@@ -551,13 +562,17 @@ dash.draw('ch-seg-asis', (el) => {
   if (s.hijos !== 'Instalación') g.style('cursor', 'pointer').on('click', (ev, r) => pxSegClick(r));
 });
 
+// Etapa de atención a observaciones por parte del personal operativo en SIPSI (a partir del corte del 7 de diciembre de 2026).
+const PX_FASE_OBS = { desde: '2026-12-01', color: '#33557A' };
+const PXFaseFila = (r) => ['Etapa', String(r.fecha_corte) >= PX_FASE_OBS.desde ? 'Atención a observaciones en SIPSI' : 'Registro del PAA 2027'];
+
 dash.draw('ch-cortes', (el) => {
   if (!PX.ready(el, ['avance_corte'])) return;
   const META = 1267527, m = PXMED.m();
   const rows = [...dash.data('avance_corte').data].sort((x, y) => String(x.fecha_corte).localeCompare(String(y.fecha_corte)));
   PXZ.linea(el, rows, {
-    aria: PXMED.t() + ' registradas por fecha de corte', value: (r) => r[m], color: m === 'inscripciones' ? '#1E5B4F' : '#9B2247', unidad: PXMED.t() + ' registradas',
-    tip: (r) => [PXV.fecha(r.fecha_corte), ['Inscripciones registradas', PX.fmt(Math.round(r.inscripciones))], ['Avance contra la meta', PXZ.pct(r.inscripciones / META)], ['Grupos registrados', PX.fmt(r.grupos)], ['Asistencias registradas', PX.fmt(Math.round(r.asistencias))], ['Unidades Operativas con registro', PX.fmt(r.unidades)]],
+    aria: PXMED.t() + ' registradas por fecha de corte', value: (r) => r[m], color: m === 'inscripciones' ? '#1E5B4F' : '#002F2A', unidad: PXMED.t() + ' registradas', fase: PX_FASE_OBS,
+    tip: (r) => [PXV.fecha(r.fecha_corte), PXFaseFila(r), ['Inscripciones registradas', PX.fmt(Math.round(r.inscripciones))], ['Avance contra la meta', PXZ.pct(r.inscripciones / META)], ['Grupos registrados', PX.fmt(r.grupos)], ['Asistencias registradas', PX.fmt(Math.round(r.asistencias))], ['Unidades Operativas con registro', PX.fmt(r.unidades)]],
   });
 });
 
@@ -607,8 +622,8 @@ dash.draw('ch-ac-nivel', (el) => {
 dash.draw('ch-ac-cortes', (el) => {
   if (!PX.ready(el, ['ac_corte'])) return;
   const rows = [...dash.data('ac_corte').data].sort((x, y) => String(x.fecha_corte).localeCompare(String(y.fecha_corte)));
-  PXZ.linea(el, rows, { aria: 'Asistencias registradas por fecha de corte', value: (r) => r.asistencias, color: '#1E5B4F', unidad: 'Asistencias registradas',
-    tip: (r) => [PXV.fecha(r.fecha_corte), ['Asistencias registradas', PX.fmt(Math.round(r.asistencias))], ...(r.actividades !== undefined ? [['Actividades registradas', PX.fmt(r.actividades)]] : []), ...(r.unidades !== undefined ? [['Unidades Operativas con registro', PX.fmt(r.unidades)]] : [])] });
+  PXZ.linea(el, rows, { aria: 'Asistencias registradas por fecha de corte', value: (r) => r.asistencias, color: '#1E5B4F', unidad: 'Asistencias registradas', fase: PX_FASE_OBS,
+    tip: (r) => [PXV.fecha(r.fecha_corte), PXFaseFila(r), ['Asistencias registradas', PX.fmt(Math.round(r.asistencias))], ...(r.actividades !== undefined ? [['Actividades registradas', PX.fmt(r.actividades)]] : []), ...(r.unidades !== undefined ? [['Unidades Operativas con registro', PX.fmt(r.unidades)]] : [])] });
 });
 
 // ── Módulo 3 ──────────────────────────────────────────────────────────────
@@ -658,8 +673,8 @@ dash.draw('ch-te-nivel', (el) => {
 dash.draw('ch-te-cortes', (el) => {
   if (!PX.ready(el, ['te_corte'])) return;
   const rows = [...dash.data('te_corte').data].sort((x, y) => String(x.fecha_corte).localeCompare(String(y.fecha_corte)));
-  PXZ.linea(el, rows, { aria: 'Asistencias registradas en teatros por fecha de corte', value: (r) => r.asistencias, color: '#A57F2C', unidad: 'Asistencias registradas',
-    tip: (r) => [PXV.fecha(r.fecha_corte), ['Asistencias registradas', PX.fmt(Math.round(r.asistencias))], ...(r.eventos !== undefined ? [['Eventos registrados', PX.fmt(r.eventos)]] : []), ...(r.teatros !== undefined ? [['Teatros con registro', PX.fmt(r.teatros)]] : [])] });
+  PXZ.linea(el, rows, { aria: 'Asistencias registradas en teatros por fecha de corte', value: (r) => r.asistencias, color: '#A57F2C', unidad: 'Asistencias registradas', fase: PX_FASE_OBS,
+    tip: (r) => [PXV.fecha(r.fecha_corte), PXFaseFila(r), ['Asistencias registradas', PX.fmt(Math.round(r.asistencias))], ...(r.eventos !== undefined ? [['Eventos registrados', PX.fmt(r.eventos)]] : []), ...(r.teatros !== undefined ? [['Teatros con registro', PX.fmt(r.teatros)]] : [])] });
 });
 
 dash.draw('ch-tseg-mes', (el) => {
