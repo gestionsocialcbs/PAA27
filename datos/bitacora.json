@@ -1,5 +1,5 @@
 {
- "ejecucion": "2026-12-07T15:52:06Z",
+ "ejecucion": "2026-12-07T22:37:05Z",
  "carpetas": {
   "PAA": "07122026",
   "Real": "12112026"
@@ -9,10 +9,36 @@
    "id": "M1",
    "reporte": "Cursos y talleres (PAA)",
    "archivo": "REPORTE_PAA_CURSOS_07122026_1324.xlsx",
-   "tamano_mb": 16.3,
+   "tamano_mb": 16.0,
    "fecha_corte": "2026-12-07",
    "estado": "actualizado",
    "corte": {
+    "fecha_corte": "2026-12-07",
+    "grupos": 85177,
+    "inscripciones": 1317949,
+    "asistencias": 25738072,
+    "unidades": 153,
+    "instalaciones": 1864,
+    "grupos_fuera_universo": 0,
+    "grupos_con_advertencia": 232,
+    "advertencias": {
+     "no_apto": 0,
+     "acuatica_fuera": 26,
+     "no_acuatica_alberca": 206,
+     "paso": 0,
+     "sin_instalacion": 0
+    },
+    "control": {
+     "filas_archivo": 85177,
+     "cupo_archivo": 1317949,
+     "filas_sin_clave": 0,
+     "cupo_sin_clave": 0,
+     "cupo_fuera_universo": 0
+    },
+    "archivo": "REPORTE_PAA_CURSOS_07122026_1324.xlsx",
+    "hora_consulta": "16:31"
+   },
+   "corte_anterior": {
     "fecha_corte": "2026-12-07",
     "grupos": 86670,
     "inscripciones": 1336297,
@@ -37,32 +63,6 @@
     },
     "archivo": "REPORTE_PAA_CURSOS_07122026_1324.xlsx",
     "hora_consulta": "09:36"
-   },
-   "corte_anterior": {
-    "fecha_corte": "2026-11-30",
-    "grupos": 86611,
-    "inscripciones": 1335632,
-    "asistencias": 25938242,
-    "unidades": 153,
-    "instalaciones": 1876,
-    "grupos_fuera_universo": 0,
-    "grupos_con_advertencia": 252,
-    "advertencias": {
-     "no_apto": 0,
-     "acuatica_fuera": 26,
-     "no_acuatica_alberca": 226,
-     "paso": 0,
-     "sin_instalacion": 0
-    },
-    "control": {
-     "filas_archivo": 86611,
-     "cupo_archivo": 1335632,
-     "filas_sin_clave": 0,
-     "cupo_sin_clave": 0,
-     "cupo_fuera_universo": 0
-    },
-    "archivo": "REPORTE_PAA_CURSOS_30112026_1324.xlsx",
-    "hora_consulta": "09:51"
    }
   },
   {
@@ -74,6 +74,16 @@
    "estado": "actualizado",
    "corte": {
     "fecha_corte": "2026-12-07",
+    "actividades": 48864,
+    "asistencias": 3897560,
+    "cupo": 3897560,
+    "unidades": 154,
+    "grupos_fuera_universo": 0,
+    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_07122026_1324.xlsx",
+    "hora_consulta": "16:34"
+   },
+   "corte_anterior": {
+    "fecha_corte": "2026-12-07",
     "actividades": 48730,
     "asistencias": 3881769,
     "cupo": 3881769,
@@ -81,16 +91,6 @@
     "grupos_fuera_universo": 0,
     "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_07122026_1324.xlsx",
     "hora_consulta": "09:38"
-   },
-   "corte_anterior": {
-    "fecha_corte": "2026-11-30",
-    "actividades": 48728,
-    "asistencias": 3881729,
-    "cupo": 3881729,
-    "unidades": 154,
-    "grupos_fuera_universo": 0,
-    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_30112026_1324.xlsx",
-    "hora_consulta": "09:54"
    }
   },
   {
@@ -102,6 +102,16 @@
    "estado": "actualizado",
    "corte": {
     "fecha_corte": "2026-12-07",
+    "eventos": 5983,
+    "asistencias": 785498,
+    "teatros": 32,
+    "registros_fuera_universo": 0,
+    "registros_otro_anio": 0,
+    "archivo": "Reporte_PAA_Teatros_07_12_2026.xls",
+    "hora_consulta": "16:27"
+   },
+   "corte_anterior": {
+    "fecha_corte": "2026-12-07",
     "eventos": 5906,
     "asistencias": 778954,
     "teatros": 32,
@@ -109,16 +119,6 @@
     "registros_otro_anio": 0,
     "archivo": "Reporte_PAA_Teatros_07_12_2026.xls",
     "hora_consulta": "09:39"
-   },
-   "corte_anterior": {
-    "fecha_corte": "2026-11-30",
-    "eventos": 5906,
-    "asistencias": 778954,
-    "teatros": 32,
-    "registros_fuera_universo": 0,
-    "registros_otro_anio": 0,
-    "archivo": "Reporte_PAA_Teatros_30_11_2026.xls",
-    "hora_consulta": "09:55"
    }
   },
   {
@@ -153,9 +153,9 @@
    "corte": {
     "fecha_corte": "2026-12-07",
     "programables": 2838,
-    "programables_con_registro": 1931,
+    "programables_con_registro": 1923,
     "no_programables_con_registro": 19,
-    "grupos_sin_catalogo": 42326,
+    "grupos_sin_catalogo": 41540,
     "unidades": 157
    }
   },
@@ -170,16 +170,16 @@
     "dias_habiles_restantes": 0,
     "cortes": 11,
     "meta_2027": 1267527,
-    "inscripciones": 1336297,
-    "asistencias": 25945964,
-    "ritmo_diario": 32193.0,
+    "inscripciones": 1317949,
+    "asistencias": 25738072,
+    "ritmo_diario": 32203.7,
     "ritmo_necesario": 0.0,
-    "proyeccion_cierre": 1336297,
-    "asistencias_proyectadas": 25945964,
-    "avance_proyectado": 1.0543,
-    "real_2027_inscripciones": 1284400,
-    "real_2027_asistencias": 19228799,
-    "cumplimiento_real_estimado": 1.0133
+    "proyeccion_cierre": 1317949,
+    "asistencias_proyectadas": 25738072,
+    "avance_proyectado": 1.0398,
+    "real_2027_inscripciones": 1265776,
+    "real_2027_asistencias": 19040974,
+    "cumplimiento_real_estimado": 0.9986
    }
   }
  ],
