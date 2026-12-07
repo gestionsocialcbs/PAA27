@@ -380,11 +380,16 @@ window.PXZ = (() => {
     const left = d3.max(y.ticks(3), (t) => probe.text(compact(t)).node().getComputedTextLength()) + 10;
     probe.remove();
     const pf = (iso) => new Date(iso + 'T12:00:00');
-    const t0 = pf(rows[0].fecha_corte), t1 = pf(rows[rows.length - 1].fecha_corte);
+    // Etapa de atención a observaciones: se omite el tramo sin cortes entre el cierre del registro y el primer corte de la etapa.
+    const pre = o.fase ? rows.filter((r) => String(r.fecha_corte) < o.fase.desde) : rows, pos = o.fase ? rows.filter((r) => String(r.fecha_corte) >= o.fase.desde) : [];
+    const tA = pre.length ? pf(pre[pre.length - 1].fecha_corte) : null, tB = pos.length ? pf(pos[0].fecha_corte) : null;
+    const gap = tA && tB ? Math.max(0, tB - tA - 864e5) : 0;
+    const sh = (d) => (gap && d >= tB ? new Date(d - gap) : d);
+    const t0 = sh(pf(rows[0].fecha_corte)), t1 = sh(pf(rows[rows.length - 1].fecha_corte));
     const x = rows.length > 1 ? d3.scaleTime([t0, t1], [left + 8, W - mg.r]) : () => (left + W - mg.r) / 2;
     svg.append('g').selectAll('line').data(y.ticks(3)).join('line').attr('x1', left).attr('x2', W - mg.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
     svg.append('g').selectAll('text').data(y.ticks(3)).join('text').attr('class', 'px-tick').attr('x', left - 6).attr('y', (t) => y(t) + 4).attr('text-anchor', 'end').text(compact);
-    const fx = (r) => x(pf(r.fecha_corte));
+    const fx = (r) => x(sh(pf(r.fecha_corte)));
     const last = rows[rows.length - 1];
     // Etapa de atención a observaciones: los cortes posteriores al cierre del registro se pintan con otro color.
     const F = o.fase, enF = (r) => !!F && String(r.fecha_corte) >= F.desde;
@@ -412,11 +417,13 @@ window.PXZ = (() => {
         const ln = svg.append('path').attr('d', line(rs)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 2.5);
         if (anim) { const L = ln.node().getTotalLength(); ln.attr('stroke-dasharray', L).attr('stroke-dashoffset', L).transition().delay(k ? 1100 : 0).duration(k ? 500 : 1100).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); }
       });
-      const ticks0 = rows.length <= 8 ? rows.map((r) => pf(r.fecha_corte)) : x.ticks(6);
+      // Cada marca guarda su fecha real; en la etapa de observaciones se rotula cada corte.
+      const ticks0 = gap ? [...(pre.length <= 8 ? pre.map((r) => pf(r.fecha_corte)) : x.ticks(6).filter((d) => d <= tA)), ...pos.map((r) => pf(r.fecha_corte))]
+        : rows.length <= 8 ? rows.map((r) => pf(r.fecha_corte)) : x.ticks(6);
       // Sin etiquetas encimadas: se conserva la última fecha y se omiten las que quedan a menos de 44 px.
       const ticks = [];
-      for (let i = ticks0.length - 1; i >= 0; i--) if (!ticks.length || x(ticks[0]) - x(ticks0[i]) >= 44) ticks.unshift(ticks0[i]);
-      svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'px-tick').attr('x', x).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d.getDate() + ' ' + PXP.MESES[d.getMonth()].slice(0, 3));
+      for (let i = ticks0.length - 1; i >= 0; i--) if (!ticks.length || x(sh(ticks[0])) - x(sh(ticks0[i])) >= 44) ticks.unshift(ticks0[i]);
+      svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'px-tick').attr('x', (d) => x(sh(d))).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d.getDate() + ' ' + PXP.MESES[d.getMonth()].slice(0, 3));
     } else {
       svg.append('line').attr('x1', left).attr('x2', W - mg.r).attr('y1', y(o.value(last))).attr('y2', y(o.value(last))).attr('stroke', o.color).attr('stroke-dasharray', '3 4').attr('opacity', 0.5);
       svg.append('text').attr('class', 'px-tick').attr('x', fx(last)).attr('y', H - 8).attr('text-anchor', 'middle').text(PXV.fecha(last.fecha_corte));
