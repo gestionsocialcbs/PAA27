@@ -63,4 +63,4 @@ q = lambda v, p: sorted(v)[int(p * (len(v) - 1))] if v else None
 out = dict(archivo=f['name'], filas=n, sin_fecha_termino=sinf, mes_termino=mes, semana_termino=sem, mes_inicio=ini_mes, activos_por_mes=activos, area_mes=area_mes, ooad_mes=ooad_mes, tipo_mes=tipo_mes,
            duracion_dias=dict(p10=q(dur, .1), p25=q(dur, .25), mediana=q(dur, .5), p75=q(dur, .75), p90=q(dur, .9)),
            cvr=dict(nombres=cvr['nombres'], area=cvr['area'], ooad=cvr['ooad'], ini=cvr['ini'], fin=cvr['fin'], fin_mes=cvr['fin_mes'], duracion=dict(min=min(cvr['dur'] or [0]), mediana=q(cvr['dur'], .5), max=max(cvr['dur'] or [0]))))
-print('<<<JSON>>>' + json.dumps(out, ensure_ascii=False, default=lambda o: o) + '<<<FIN>>>')
+import base64; print('<<<B64>>>' + base64.b64encode(json.dumps(out, default=lambda o: o).encode()).decode() + '<<<FIN>>>')
