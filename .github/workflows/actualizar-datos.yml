@@ -24,4 +24,4 @@ jobs:
       - name: Informe de ocupación (solo lectura)
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVESAJSON || secrets.GDRIVE_SA_JSON }}
-        run: python scripts/informe_ocupacion2.py
+        run: python scripts/informe_ocupacion3.py
