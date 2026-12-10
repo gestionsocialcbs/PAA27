@@ -25,8 +25,3 @@ jobs:
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVESAJSON || secrets.GDRIVE_SA_JSON }}
         run: python scripts/informe_ocupacion.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: horarios
-          path: salida/
-          retention-days: 1
