@@ -1,13 +1,13 @@
 // Descarga en PDF de cada módulo (hoja) del tablero, tal como se ve con los filtros elegidos.
 // Escribe el PDF en el navegador: textos, indicadores y tablas como texto; gráficas como imagen.
 window.PXPDF = (() => {
-  const W = 841.89, H = 595.28, M = 32, CW = W - 2 * M; // A4 horizontal
+  const W = 612, H = 792, M = 36, CW = W - 2 * M; // Carta vertical (8.5 × 11 in)
   const RGB = {
     osc: [0, 47, 42], verde: [30, 91, 79], guinda: [155, 34, 71], oro: [165, 127, 44], oroCl: [230, 209, 148],
     tinta: [22, 26, 29], gris: [91, 97, 102], linea: [220, 223, 221], fondo: [243, 245, 244], blanco: [255, 255, 255], teal: [47, 138, 163],
   };
   const CP = { '€': 128, '‚': 130, 'ƒ': 131, '„': 132, '…': 133, '†': 134, '‡': 135, 'ˆ': 136, '‰': 137, 'Š': 138, '‹': 139, 'Œ': 140, 'Ž': 142, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '˜': 152, '™': 153, 'š': 154, '›': 155, 'œ': 156, 'ž': 158, 'Ÿ': 159 };
-  const ALT = { '≥': '>=', '≤': '<=', '→': '->', '←': '<-', '↑': '^', '↓': 'v', '÷': '÷', '×': '×', ' ': ' ', ' ': ' ', ' ': ' ' };
+  const ALT = { '−': '-', '≥': '>=', '≤': '<=', '→': '->', '←': '<-', '↑': '^', '↓': 'v', '÷': '÷', '×': '×', ' ': ' ', ' ': ' ', ' ': ' ' };
   const ctx = document.createElement('canvas').getContext('2d');
   const ancho = (t, size, bold) => { ctx.font = (bold ? 'bold ' : '') + size + 'px Helvetica, Arial, sans-serif'; return ctx.measureText(t).width; };
   const limpia = (t) => String(t ?? '').replace(/\s+/g, ' ').trim();
@@ -69,12 +69,12 @@ window.PXPDF = (() => {
         y += 34;
         this.rect(0, y, W, 2, RGB.oro);
         y += 2;
-        const lt = lineas(this.titulo, 15, true, CW);
-        const bh = 34 + lt.length * 18 + 12;
+        const lt = lineas(this.titulo, 15, true, CW), ls = lineas(this.sub, 7.5, false, CW);
+        const bh = 34 + lt.length * 18 + ls.length * 10 + 4;
         this.rect(0, y, W, bh, RGB.osc);
         this.txt('PROGRAMACIÓN ANUAL DE ACTIVIDADES 2027 · TABLERO DE SEGUIMIENTO', M, y + 18, 7, true, RGB.oroCl);
         lt.forEach((l, i) => this.txt(l, M, y + 38 + i * 18, 15, true, RGB.blanco));
-        this.txt(this.sub, M, y + bh - 10, 7.5, false, [169, 193, 187]);
+        ls.forEach((l, i) => this.txt(l, M, y + 38 + lt.length * 18 + i * 10 - 4, 7.5, false, [169, 193, 187]));
         y += bh;
         this.rect(0, y, W, 2.5, RGB.oro);
         const seg = W / 4;
@@ -83,7 +83,7 @@ window.PXPDF = (() => {
       } else {
         this.rect(0, 0, W, 22, RGB.osc);
         this.rect(0, 22, W, 1.5, RGB.oro);
-        this.txt(this.titulo, M, 14.5, 7.5, true, RGB.blanco);
+        this.txt(lineas(this.titulo, 7.5, true, CW)[0] || '', M, 14.5, 7.5, true, RGB.blanco);
         y = 22 + 20;
       }
       this.y = y;
@@ -106,8 +106,9 @@ window.PXPDF = (() => {
       this.pages.forEach((ops, i) => {
         this.ops = ops;
         this.linea(M, H - M, W - M, RGB.linea, 0.5);
-        this.txt('CTPAA 2027 · Tablero PAA 2027 · ' + this.sub, M, H - M + 11, 6.5, false, RGB.gris);
         const p = 'Página ' + (i + 1) + ' de ' + n;
+        const pie = lineas('CTPAA 2027 · Tablero PAA 2027 · ' + this.sub, 6.5, false, CW - ancho(p, 6.5, false) - 16);
+        this.txt(pie[0] + (pie.length > 1 ? '…' : ''), M, H - M + 11, 6.5, false, RGB.gris);
         this.txt(p, W - M - ancho(p, 6.5, false) * 0.98, H - M + 11, 6.5, false, RGB.gris);
       });
       const enc = new TextEncoder();
@@ -337,9 +338,10 @@ window.PXPDF = (() => {
     const ooad = sel('px-f-ooad') || 'Nacional', uo = sel('px-f-uo'), area = sel('px-f-area') || 'Todas las áreas';
     const amb = [ooad, uo && !/^elige|^todas/i.test(uo) ? uo : ''].filter(Boolean).join(' · ');
     const med = n === '1' ? ' · ' + (PXMED.t ? PXMED.t() : '') : '';
-    const hoy = new Date();
-    const sub = 'Ámbito: ' + amb + ' · Área: ' + area + (sec ? '' : med) + ' · Descargado el ' + hoy.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
-    let titulo = 'Módulo ' + n + ' · ' + limpia(mod.querySelector('.px-mod-t')?.textContent).replace(/^\d+\s*/, '');
+    const hoy = new Date(), inf = n === '4';
+    const sub = 'Ámbito: ' + amb + (inf ? '' : ' · Área: ' + area) + (sec ? '' : med) + ' · Descargado el ' + hoy.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    const em = limpia(mod.querySelector('.px-mod-t em')?.textContent);
+    let titulo = inf ? 'Informe Ocupación · ' + em.charAt(0).toUpperCase() + em.slice(1) : 'Módulo ' + n + ' · ' + limpia(mod.querySelector('.px-mod-t')?.textContent).replace(/^\d+\s*/, '');
     let sub2 = '';
     if (sec) {
       titulo = 'Módulo ' + n + ' · ' + (limpia(sec.querySelector('.px-sec-n')?.textContent).replace(/^\d+\s*·\s*/, '') || 'Apartado');
@@ -365,7 +367,7 @@ window.PXPDF = (() => {
       }
       await bloque(doc, ch);
     }
-    const nombre = 'PAA2027_' + (sec ? 'Advertencias' : 'Modulo' + n) + '_' + amb.replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_|_$/g, '') + '.pdf';
+    const nombre = 'PAA2027_' + (sec ? 'Advertencias' : inf ? 'InformeOcupacion' : 'Modulo' + n) + '_' + amb.replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_|_$/g, '') + '.pdf';
     return { bytes: doc.bytes(), nombre };
   }
 
@@ -374,7 +376,10 @@ window.PXPDF = (() => {
     const txt = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Preparando PDF…';
+    // Las gráficas se vuelven a dibujar al ancho de la hoja carta, para que sus textos se lean en el PDF.
+    const raiz = document.querySelector('.px'), antes = raiz ? raiz.style.maxWidth : '';
     try {
+      if (raiz) { raiz.style.maxWidth = '720px'; window.dispatchEvent(new Event('resize')); await new Promise((ok) => setTimeout(ok, 1200)); }
       const r = await generar(n, btn.dataset.sec);
       if (!r) return;
       const blob = new Blob([r.bytes], { type: 'application/pdf' });
@@ -395,6 +400,7 @@ window.PXPDF = (() => {
       console.error('PDF', e);
       btn.title = 'No se pudo generar el PDF.';
     } finally {
+      if (raiz) { raiz.style.maxWidth = antes; window.dispatchEvent(new Event('resize')); }
       btn.disabled = false;
       btn.textContent = txt;
     }
