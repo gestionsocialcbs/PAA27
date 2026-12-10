@@ -21,7 +21,12 @@ jobs:
           python-version: '3.12'
       - name: Instalar dependencias
         run: pip install openpyxl xlrd google-api-python-client google-auth
-      - name: Análisis de periodos de término (solo lectura)
+      - name: Informe de ocupación (solo lectura)
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVESAJSON || secrets.GDRIVE_SA_JSON }}
-        run: python scripts/analisis_termino.py
+        run: python scripts/informe_ocupacion.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horarios
+          path: salida/
+          retention-days: 1
