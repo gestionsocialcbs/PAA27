@@ -1,5 +1,5 @@
 {
- "ejecucion": "2026-12-14T16:12:56Z",
+ "ejecucion": "2026-12-14T16:13:58Z",
  "carpetas": {
   "PAA": "14122026",
   "Real": "12112026"
@@ -8,7 +8,62 @@
   {
    "id": "M1",
    "reporte": "Cursos y talleres (PAA)",
-   "estado": "sin archivo en la carpeta del día"
+   "archivo": "REPORTE_PAA_CURSOS_14122026_1324.xlsx",
+   "tamano_mb": 14.9,
+   "fecha_corte": "2026-12-14",
+   "estado": "actualizado",
+   "corte": {
+    "fecha_corte": "2026-12-14",
+    "grupos": 90318,
+    "inscripciones": 1428388,
+    "asistencias": 28590293,
+    "unidades": 154,
+    "instalaciones": 2031,
+    "grupos_fuera_universo": 0,
+    "grupos_con_advertencia": 2791,
+    "advertencias": {
+     "no_apto": 8,
+     "acuatica_fuera": 1223,
+     "no_acuatica_alberca": 742,
+     "paso": 913,
+     "sin_instalacion": 0
+    },
+    "control": {
+     "filas_archivo": 90318,
+     "cupo_archivo": 1428388,
+     "filas_sin_clave": 0,
+     "cupo_sin_clave": 0,
+     "cupo_fuera_universo": 0
+    },
+    "archivo": "REPORTE_PAA_CURSOS_14122026_1324.xlsx",
+    "hora_consulta": "10:08"
+   },
+   "corte_anterior": {
+    "fecha_corte": "2026-12-11",
+    "grupos": 89818,
+    "inscripciones": 1365232,
+    "asistencias": 26317328,
+    "unidades": 153,
+    "instalaciones": 1903,
+    "grupos_fuera_universo": 0,
+    "grupos_con_advertencia": 129,
+    "advertencias": {
+     "no_apto": 0,
+     "acuatica_fuera": 13,
+     "no_acuatica_alberca": 116,
+     "paso": 0,
+     "sin_instalacion": 0
+    },
+    "control": {
+     "filas_archivo": 89818,
+     "cupo_archivo": 1365232,
+     "filas_sin_clave": 0,
+     "cupo_sin_clave": 0,
+     "cupo_fuera_universo": 0
+    },
+    "archivo": "REPORTE_PAA_CURSOS_11122026_1324.xlsx",
+    "hora_consulta": "10:27"
+   }
   },
   {
    "id": "M2",
@@ -16,27 +71,7 @@
    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_14122026_1324.xlsx",
    "tamano_mb": 7.9,
    "fecha_corte": "2026-12-14",
-   "estado": "actualizado",
-   "corte": {
-    "fecha_corte": "2026-12-14",
-    "actividades": 50977,
-    "asistencias": 3996739,
-    "cupo": 3996739,
-    "unidades": 154,
-    "grupos_fuera_universo": 0,
-    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_14122026_1324.xlsx",
-    "hora_consulta": "10:09"
-   },
-   "corte_anterior": {
-    "fecha_corte": "2026-12-11",
-    "actividades": 50437,
-    "asistencias": 3973943,
-    "cupo": 3973943,
-    "unidades": 154,
-    "grupos_fuera_universo": 0,
-    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_11122026_1324.xlsx",
-    "hora_consulta": "10:31"
-   }
+   "estado": "sin cambios (ya publicado)"
   },
   {
    "id": "M3",
@@ -44,27 +79,7 @@
    "archivo": "Reporte_PAA_Teatros_14_12_2026.xls",
    "tamano_mb": 0.4,
    "fecha_corte": "2026-12-14",
-   "estado": "actualizado",
-   "corte": {
-    "fecha_corte": "2026-12-14",
-    "eventos": 6281,
-    "asistencias": 814396,
-    "teatros": 32,
-    "registros_fuera_universo": 0,
-    "registros_otro_anio": 0,
-    "archivo": "Reporte_PAA_Teatros_14_12_2026.xls",
-    "hora_consulta": "10:11"
-   },
-   "corte_anterior": {
-    "fecha_corte": "2026-12-11",
-    "eventos": 6154,
-    "asistencias": 804871,
-    "teatros": 32,
-    "registros_fuera_universo": 0,
-    "registros_otro_anio": 0,
-    "archivo": "Reporte_PAA_Teatros_11_12_2026.xls",
-    "hora_consulta": "10:32"
-   }
+   "estado": "sin cambios (ya publicado)"
   },
   {
    "id": "R1",
@@ -94,20 +109,38 @@
    "id": "IP",
    "reporte": "Instalaciones programables (cruce con la HRI 2027)",
    "estado": "actualizado",
-   "fecha_corte": "2026-12-11",
+   "fecha_corte": "2026-12-14",
    "corte": {
-    "fecha_corte": "2026-12-11",
+    "fecha_corte": "2026-12-14",
     "programables": 2838,
-    "programables_con_registro": 1964,
-    "no_programables_con_registro": 20,
-    "grupos_sin_catalogo": 43631,
+    "programables_con_registro": 1770,
+    "no_programables_con_registro": 44,
+    "grupos_sin_catalogo": 59728,
     "unidades": 157
    }
   },
   {
    "id": "PR",
    "reporte": "Pronóstico de cumplimiento del Programa Anual 2027",
-   "estado": "sin cambios (ya publicado)"
+   "estado": "actualizado",
+   "fecha_corte": "2026-12-14",
+   "corte": {
+    "fecha_corte": "2026-12-14",
+    "cierre": "2026-11-30",
+    "dias_habiles_restantes": 0,
+    "cortes": 16,
+    "meta_2027": 1267527,
+    "inscripciones": 1428388,
+    "asistencias": 28590293,
+    "ritmo_diario": 65772.7,
+    "ritmo_necesario": 0.0,
+    "proyeccion_cierre": 1428388,
+    "asistencias_proyectadas": 28590293,
+    "avance_proyectado": 1.1269,
+    "real_2027_inscripciones": 1382956,
+    "real_2027_asistencias": 20676120,
+    "cumplimiento_real_estimado": 1.0911
+   }
   }
  ],
  "pendientes": []
