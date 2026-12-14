@@ -1,5 +1,5 @@
 {
- "ejecucion": "2026-12-14T16:13:58Z",
+ "ejecucion": "2026-12-14T16:28:55Z",
  "carpetas": {
   "PAA": "14122026",
   "Real": "12112026"
@@ -39,30 +39,30 @@
     "hora_consulta": "10:08"
    },
    "corte_anterior": {
-    "fecha_corte": "2026-12-11",
-    "grupos": 89818,
-    "inscripciones": 1365232,
-    "asistencias": 26317328,
-    "unidades": 153,
-    "instalaciones": 1903,
+    "fecha_corte": "2026-12-14",
+    "grupos": 90318,
+    "inscripciones": 1428388,
+    "asistencias": 28590293,
+    "unidades": 154,
+    "instalaciones": 2031,
     "grupos_fuera_universo": 0,
-    "grupos_con_advertencia": 129,
+    "grupos_con_advertencia": 2791,
     "advertencias": {
-     "no_apto": 0,
-     "acuatica_fuera": 13,
-     "no_acuatica_alberca": 116,
-     "paso": 0,
+     "no_apto": 8,
+     "acuatica_fuera": 1223,
+     "no_acuatica_alberca": 742,
+     "paso": 913,
      "sin_instalacion": 0
     },
     "control": {
-     "filas_archivo": 89818,
-     "cupo_archivo": 1365232,
+     "filas_archivo": 90318,
+     "cupo_archivo": 1428388,
      "filas_sin_clave": 0,
      "cupo_sin_clave": 0,
      "cupo_fuera_universo": 0
     },
-    "archivo": "REPORTE_PAA_CURSOS_11122026_1324.xlsx",
-    "hora_consulta": "10:27"
+    "archivo": "REPORTE_PAA_CURSOS_14122026_1324.xlsx",
+    "hora_consulta": "10:08"
    }
   },
   {
