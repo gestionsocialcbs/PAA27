@@ -38,7 +38,7 @@ _nn = lambda v: re.sub(r'[^a-z0-9]+', ' ', str(v or '').translate(str.maketrans(
 lay_nom = {}
 for _r in lay.values(): lay_nom.setdefault(_nn(_r['nombre']), _r)
 def lay_de(clave, nombre):
-    L = lay_de(clave, r[I['DES_ACTIVIDAD']])
+    L = lay.get(clave)
     if L and _nn(L['nombre']) == _nn(nombre): return L
     return lay_nom.get(_nn(nombre)) or (L if L and not nombre else None)
 prev = json.load(open(f_prev)) if f_prev != '-' else []
@@ -116,7 +116,7 @@ RX_PASO = re.compile(r'pasillo|escalera|recepcion|oficina|cubiculo|\bdireccion\b
 RX_ALBERCA = re.compile(r'alberca|chapoteadero|fosa de clavados|piscina')
 RX_ACUATICA = re.compile(r'natacion|clavados|polo acuatic|acuatic|aquaer|acuaer|hidrogimnasia|hidroterapia|matronatacion|nado sincronizado|buceo|salvavidas|aquazumba|acuazumba')
 # Actividades que no entran en las notas de advertencia (indicación de la DATMP).
-RX_EXENTA = re.compile(r'cuida tu espalda|curso vacacional recreativo')
+RX_EXENTA = re.compile(r'cuida tu espalda|curso vacacional recreativo|a[qc]ua ?zumb')
 # Actividades no acuáticas que sí pueden impartirse en alberca (indicación de la DATMP).
 RX_ALBERCA_OK = re.compile(r'matrogimnasia')
 # Espacios de una unidad que no entran en las notas de advertencia: (unidad, nombre del espacio sin acentos ni mayúsculas).
@@ -182,7 +182,7 @@ for r in it:
         key, nom, tipo = str(ck), nm, (re.sub(r'\s+\d+$', '', nm).strip().capitalize() if nm and nm.upper() != 'SIN INSTALACION' else 'Sin instalación')
     insts[(unidad, key)] = (nom, tipo)
     clave = str(r[I['CVE_ACTIVIDAD']]).strip()
-    L = lay.get(clave)
+    L = lay_de(clave, r[I['DES_ACTIVIDAD']])
     if clave not in acts:
         acts[clave] = dict(clave_actividad=clave, actividad=str(r[I['DES_ACTIVIDAD']]).strip(),
                            tipo_actividad=str(r[I['DES_TIPO_ACTIVIDAD']]).strip(),
