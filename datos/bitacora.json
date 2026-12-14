@@ -1,5 +1,5 @@
 {
- "ejecucion": "2026-12-14T16:32:20Z",
+ "ejecucion": "2026-12-14T16:36:54Z",
  "carpetas": {
   "PAA": "14122026",
   "Real": "12112026"
@@ -20,12 +20,12 @@
     "unidades": 154,
     "instalaciones": 2031,
     "grupos_fuera_universo": 0,
-    "grupos_con_advertencia": 703,
+    "grupos_con_advertencia": 612,
     "advertencias": {
      "no_apto": 8,
      "acuatica_fuera": 6,
      "no_acuatica_alberca": 598,
-     "paso": 91,
+     "paso": 0,
      "sin_instalacion": 0
     },
     "control": {
@@ -46,12 +46,12 @@
     "unidades": 154,
     "instalaciones": 2031,
     "grupos_fuera_universo": 0,
-    "grupos_con_advertencia": 1525,
+    "grupos_con_advertencia": 703,
     "advertencias": {
      "no_apto": 8,
      "acuatica_fuera": 6,
      "no_acuatica_alberca": 598,
-     "paso": 913,
+     "paso": 91,
      "sin_instalacion": 0
     },
     "control": {
