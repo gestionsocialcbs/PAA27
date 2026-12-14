@@ -125,6 +125,8 @@ EXENTAS_INST = {('1-101', 'cubiculo de evaluacion (otm-pass) 2')}  # CSS Aguasca
 EXENTAS_OOAD = {(27, 'cubiculo de evaluacion (otm-pass) 1')}  # Sonora
 # Espacios que no entran en ninguna unidad del país (nombre sin acentos ni mayúsculas).
 EXENTAS_NOMBRE = {'cubiculo de evaluacion (otm-pass) 1'}
+# Desde el corte del 14/12/2026 los cubículos llegan con el nombre del catálogo: no entran en ninguna unidad (indicación de la DATMP).
+RX_EXENTA_INST = re.compile(r'cubiculo de (evaluacion|orientacion)\b')
 REGLAS = {
     'no_apto': ('Alerta', 'Espacio no apto por su nombre (sanitarios, bodegas, estacionamiento u otros servicios)'),
     'acuatica_fuera': ('Alerta', 'Actividad acuática fuera de alberca'),
@@ -198,7 +200,7 @@ for r in it:
     mes = int(num(r[I['CVE_MES']], ini.month if ini else 0)) or (ini.month if ini else 0)
     cupo = num(r[I['CAN_CUPO']])
     nom_ex = low(r[I['DES_INSTALACION']]).strip()
-    exenta = nom_ex in EXENTAS_NOMBRE or (unidad, nom_ex) in EXENTAS_INST or (o, nom_ex) in EXENTAS_OOAD
+    exenta = bool(RX_EXENTA_INST.match(nom_ex)) or nom_ex in EXENTAS_NOMBRE or (unidad, nom_ex) in EXENTAS_INST or (o, nom_ex) in EXENTAS_OOAD
     for rg in ([] if exenta else reglas_de(r[I['DES_INSTALACION']], inst.get(ck), key == 'CEC', r[I['DES_ACTIVIDAD']], L['agrupacion'] if L else '')):
         ALERTAS.append(dict(unidad=unidad, area=area, regla=rg, nivel=REGLAS[rg][0],
                             grupo=str(r[I['CVE_GRUPO_ID']]).strip() if 'CVE_GRUPO_ID' in I else (str(r[I['CVE_GRUPO']]).strip() if 'CVE_GRUPO' in I else ''),
