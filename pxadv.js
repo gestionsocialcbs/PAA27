@@ -10,7 +10,7 @@ window.PXADV = {
 };
 dash.calc('av_alertas', {
   title: 'Notas de advertencia del registro de cursos y talleres',
-  description: 'Grupos del REPORTE PAA CURSOS con nota de advertencia (Alerta: espacio no apto por su nombre o actividad acuática fuera de alberca; Revisar: actividad no acuática en alberca, área de paso u oficina, o grupo sin instalación), con su OOAD, Unidad Operativa y área normativa (CECART en Capacitación y CASSAAM en Promoción de la Salud).',
+  description: 'Grupos del REPORTE PAA CURSOS con nota de advertencia (Alerta: espacio no apto por su nombre o actividad acuática fuera de alberca; Revisar: actividad no acuática en alberca o grupo sin instalación), con su OOAD, Unidad Operativa y área normativa (CECART en Capacitación y CASSAAM en Promoción de la Salud).',
   inputs: ['avance_alertas', 'unidades_operativas'],
   fn: (avance_alertas, unidades_operativas) => {
     const areaNormativa = (a) => (a === 'CECART' ? 'Capacitación y Adiestramiento Técnico' : a === 'CASSAAM' ? 'Promoción de la Salud' : a);

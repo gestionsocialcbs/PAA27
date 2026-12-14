@@ -147,7 +147,6 @@ def reglas_de(nom_rep, cat, es_cec, actividad, agrupacion):
     if low(nom_rep).strip() in ('', 'sin instalacion', 'none'):
         out.append('sin_instalacion')
     if RX_NO_APTO.search(n): out.append('no_apto')
-    elif RX_PASO.search(n): out.append('paso')
     if acuatica and not alberca and 'sin_instalacion' not in out: out.append('acuatica_fuera')
     if alberca and not acuatica and not RX_ALBERCA_OK.search(low(actividad)): out.append('no_acuatica_alberca')
     return out
