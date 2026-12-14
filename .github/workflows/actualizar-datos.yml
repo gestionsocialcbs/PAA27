@@ -3,7 +3,12 @@ name: Actualización diaria desde Google Drive
 on:
   schedule:
     - cron: '25 12 * * *'   # 06:25 h, hora del centro de México
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      reprocesar:
+        description: 'Reportes a reprocesar aunque ya estén publicados (p. ej. M1)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,6 +31,7 @@ jobs:
       - name: Descargar y procesar los reportes del día
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVESAJSON || secrets.GDRIVE_SA_JSON }}
+          REPROCESAR: ${{ inputs.reprocesar }}
         run: python scripts/actualizar_desde_drive.py
       - name: Publicar los datos
         run: |

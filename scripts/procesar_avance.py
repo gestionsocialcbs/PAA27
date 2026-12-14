@@ -32,6 +32,15 @@ OPC = ['DES_BLOQUE', 'NOM_ESTRATEGIA', 'CVE_ESTRATEGIA', 'NUM_PORCENTAJE_PAGO', 
 uo = {r['cve_uo']: r for r in json.load(open(f_uo))}
 inst = {r['cve_instalacion']: r for r in json.load(open(f_inst))}
 lay = {r['clave']: r for r in json.load(open(f_lay))}
+# Desde el corte del 14/12/2026 el reporte trae claves de actividad nuevas; si la clave no corresponde
+# al nombre del catálogo 2027, la actividad se busca por su nombre (sin acentos ni mayúsculas).
+_nn = lambda v: re.sub(r'[^a-z0-9]+', ' ', str(v or '').translate(str.maketrans('ÁÉÍÓÚÜÑáéíóúüñ', 'AEIOUUNaeiouun')).lower()).strip()
+lay_nom = {}
+for _r in lay.values(): lay_nom.setdefault(_nn(_r['nombre']), _r)
+def lay_de(clave, nombre):
+    L = lay_de(clave, r[I['DES_ACTIVIDAD']])
+    if L and _nn(L['nombre']) == _nn(nombre): return L
+    return lay_nom.get(_nn(nombre)) or (L if L and not nombre else None)
 prev = json.load(open(f_prev)) if f_prev != '-' else []
 
 wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)

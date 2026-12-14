@@ -181,7 +181,8 @@ def main():
         act = manifest['datasets'].get(rep['principal'], {}).get('actualizado')
         t_arch = max(iso(f['createdTime']), iso(f['modifiedTime']))
         nuevo = (not prev or fc.isoformat() > prev['fecha_corte'] or
-                 (fc.isoformat() == prev['fecha_corte'] and (not act or t_arch > iso(act))))
+                 (fc.isoformat() == prev['fecha_corte'] and (not act or t_arch > iso(act))) or
+                 rep['id'] in os.environ.get('REPROCESAR', '').split(','))
         if not nuevo:
             res['estado'] = 'sin cambios (ya publicado)'
             continue
