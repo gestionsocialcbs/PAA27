@@ -1,33 +1,70 @@
 {
- "ejecucion": "2026-12-14T03:52:41Z",
+ "ejecucion": "2026-12-14T16:12:56Z",
  "carpetas": {
-  "PAA": "11122026",
+  "PAA": "14122026",
   "Real": "12112026"
  },
  "reportes": [
   {
    "id": "M1",
    "reporte": "Cursos y talleres (PAA)",
-   "archivo": "REPORTE_PAA_CURSOS_11122026_1324.xlsx",
-   "tamano_mb": 16.8,
-   "fecha_corte": "2026-12-11",
-   "estado": "sin cambios (ya publicado)"
+   "estado": "sin archivo en la carpeta del día"
   },
   {
    "id": "M2",
    "reporte": "Actividades complementarias (PAA)",
-   "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_11122026_1324.xlsx",
-   "tamano_mb": 7.8,
-   "fecha_corte": "2026-12-11",
-   "estado": "sin cambios (ya publicado)"
+   "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_14122026_1324.xlsx",
+   "tamano_mb": 7.9,
+   "fecha_corte": "2026-12-14",
+   "estado": "actualizado",
+   "corte": {
+    "fecha_corte": "2026-12-14",
+    "actividades": 50977,
+    "asistencias": 3996739,
+    "cupo": 3996739,
+    "unidades": 154,
+    "grupos_fuera_universo": 0,
+    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_14122026_1324.xlsx",
+    "hora_consulta": "10:09"
+   },
+   "corte_anterior": {
+    "fecha_corte": "2026-12-11",
+    "actividades": 50437,
+    "asistencias": 3973943,
+    "cupo": 3973943,
+    "unidades": 154,
+    "grupos_fuera_universo": 0,
+    "archivo": "REPORTE_PAA_ACOMPLEMENTARIA_11122026_1324.xlsx",
+    "hora_consulta": "10:31"
+   }
   },
   {
    "id": "M3",
    "reporte": "Teatros (PAA)",
-   "archivo": "Reporte_PAA_Teatros_11_12_2026.xls",
+   "archivo": "Reporte_PAA_Teatros_14_12_2026.xls",
    "tamano_mb": 0.4,
-   "fecha_corte": "2026-12-11",
-   "estado": "sin cambios (ya publicado)"
+   "fecha_corte": "2026-12-14",
+   "estado": "actualizado",
+   "corte": {
+    "fecha_corte": "2026-12-14",
+    "eventos": 6281,
+    "asistencias": 814396,
+    "teatros": 32,
+    "registros_fuera_universo": 0,
+    "registros_otro_anio": 0,
+    "archivo": "Reporte_PAA_Teatros_14_12_2026.xls",
+    "hora_consulta": "10:11"
+   },
+   "corte_anterior": {
+    "fecha_corte": "2026-12-11",
+    "eventos": 6154,
+    "asistencias": 804871,
+    "teatros": 32,
+    "registros_fuera_universo": 0,
+    "registros_otro_anio": 0,
+    "archivo": "Reporte_PAA_Teatros_11_12_2026.xls",
+    "hora_consulta": "10:32"
+   }
   },
   {
    "id": "R1",
@@ -56,7 +93,16 @@
   {
    "id": "IP",
    "reporte": "Instalaciones programables (cruce con la HRI 2027)",
-   "estado": "sin cambios (ya publicado)"
+   "estado": "actualizado",
+   "fecha_corte": "2026-12-11",
+   "corte": {
+    "fecha_corte": "2026-12-11",
+    "programables": 2838,
+    "programables_con_registro": 1964,
+    "no_programables_con_registro": 20,
+    "grupos_sin_catalogo": 43631,
+    "unidades": 157
+   }
   },
   {
    "id": "PR",
