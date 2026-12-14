@@ -1,5 +1,5 @@
 {
- "ejecucion": "2026-12-14T16:28:55Z",
+ "ejecucion": "2026-12-14T16:30:27Z",
  "carpetas": {
   "PAA": "14122026",
   "Real": "12112026"
@@ -20,11 +20,11 @@
     "unidades": 154,
     "instalaciones": 2031,
     "grupos_fuera_universo": 0,
-    "grupos_con_advertencia": 2791,
+    "grupos_con_advertencia": 1525,
     "advertencias": {
      "no_apto": 8,
-     "acuatica_fuera": 1223,
-     "no_acuatica_alberca": 742,
+     "acuatica_fuera": 6,
+     "no_acuatica_alberca": 598,
      "paso": 913,
      "sin_instalacion": 0
     },
