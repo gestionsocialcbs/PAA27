@@ -172,7 +172,11 @@ def main():
             res.update(estado='aún no se procesa; se registran solo los nombres de columna', encabezado=encabezado(p))
             os.remove(p)
             continue
-        fc = fecha_de_nombre(f['name'])
+        fc = fecha_de_nombre(f['name']); fijo = False
+        # FECHA_FIJA=M1=2026-12-14: procesa el archivo como si fuera de ese corte (reemplaza sus cifras sin agregar una fecha nueva).
+        for _par in filter(None, os.environ.get('FECHA_FIJA', '').split(',')):
+            _id, _, _f = _par.partition('=')
+            if _id == rep['id'] and fc: fc = datetime.date.fromisoformat(_f); fijo = True
         if not fc:
             res['estado'] = 'el nombre del archivo no trae fecha de corte'
             continue
@@ -186,7 +190,7 @@ def main():
         if not nuevo:
             res['estado'] = 'sin cambios (ya publicado)'
             continue
-        p = os.path.join(tmp, f['name'])
+        p = os.path.join(tmp, re.sub(r'\d{8}', fc.strftime('%d%m%Y'), f['name'], count=1) if fijo else f['name'])
         descargar(svc, f, p)
         sal = os.path.join(tmp, 'salida_' + rep['id'])
         cmd = [sys.executable, '-I', os.path.join(SCRIPTS, rep['script']), p] + [REF(r) for r in rep['refs']] + [REF(rep['corte']) if prev else '-', sal]

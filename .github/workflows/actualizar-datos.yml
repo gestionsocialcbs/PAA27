@@ -9,6 +9,10 @@ on:
         description: 'Reportes a reprocesar aunque ya estén publicados (p. ej. M1)'
         required: false
         default: ''
+      fecha_fija:
+        description: 'Procesar un reporte con otra fecha de corte (p. ej. M1=2026-12-14)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -32,6 +36,7 @@ jobs:
         env:
           GDRIVE_SA_JSON: ${{ secrets.GDRIVESAJSON || secrets.GDRIVE_SA_JSON }}
           REPROCESAR: ${{ inputs.reprocesar }}
+          FECHA_FIJA: ${{ inputs.fecha_fija }}
         run: python scripts/actualizar_desde_drive.py
       - name: Publicar los datos
         run: |
