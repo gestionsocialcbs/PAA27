@@ -1,5 +1,5 @@
 {
- "ejecucion": "2026-12-15T18:37:40Z",
+ "ejecucion": "2026-12-16T06:00:30Z",
  "carpetas": {
   "PAA": "14122026",
   "Real": "12112026"
@@ -40,23 +40,23 @@
    },
    "corte_anterior": {
     "fecha_corte": "2026-12-14",
-    "grupos": 90318,
-    "inscripciones": 1428388,
-    "asistencias": 28590293,
-    "unidades": 154,
-    "instalaciones": 2031,
+    "grupos": 91957,
+    "inscripciones": 1385324,
+    "asistencias": 26544922,
+    "unidades": 153,
+    "instalaciones": 1915,
     "grupos_fuera_universo": 0,
-    "grupos_con_advertencia": 612,
+    "grupos_con_advertencia": 127,
     "advertencias": {
-     "no_apto": 8,
-     "acuatica_fuera": 6,
-     "no_acuatica_alberca": 598,
+     "no_apto": 0,
+     "acuatica_fuera": 10,
+     "no_acuatica_alberca": 117,
      "paso": 0,
      "sin_instalacion": 0
     },
     "control": {
-     "filas_archivo": 90318,
-     "cupo_archivo": 1428388,
+     "filas_archivo": 91957,
+     "cupo_archivo": 1385324,
      "filas_sin_clave": 0,
      "cupo_sin_clave": 0,
      "cupo_fuera_universo": 0
